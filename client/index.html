@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agar.io Clone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Экран входа -->
+    <div id="loginScreen" class="screen">
+        <div class="login-container">
+            <h1>🔵 Agar.io Clone</h1>
+            <div class="form-group">
+                <label for="nickname">Ваш никнейм:</label>
+                <input type="text" id="nickname" placeholder="Введите имя" maxlength="15">
+            </div>
+            <div class="form-group">
+                <label>Выберите цвет:</label>
+                <div class="color-picker">
+                    <div class="color-option" data-color="black" style="background: #000000;"></div>
+                    <div class="color-option" data-color="red" style="background: #FF0000;"></div>
+                    <div class="color-option" data-color="yellow" style="background: #FFFF00;"></div>
+                    <div class="color-option" data-color="blue" style="background: #0000FF;"></div>
+                    <div class="color-option" data-color="green" style="background: #00FF00;"></div>
+                    <div class="color-option" data-color="pink" style="background: #FFC0CB;"></div>
+                    <div class="color-option" data-color="cyan" style="background: #00FFFF;"></div>
+                    <div class="color-option" data-color="purple" style="background: #800080;"></div>
+                    <div class="color-option" data-color="orange" style="background: #FFA500;"></div>
+                </div>
+            </div>
+            <button id="joinBtn" class="btn">🎮 Играть</button>
+        </div>
+    </div>
+
+    <!-- Игровой экран -->
+    <div id="gameScreen" class="screen hidden">
+        <canvas id="gameCanvas"></canvas>
+        <div id="ui">
+            <div id="scoreDisplay">Очки: 0</div>
+            <div id="leaderboard">
+                <h3>🏆 Таблица лидеров</h3>
+                <ul id="leaderboardList"></ul>
+            </div>
+            <button id="leaveBtn" class="btn-leave">🚪 Выйти</button>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
